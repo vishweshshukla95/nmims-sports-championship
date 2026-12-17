@@ -15,8 +15,18 @@ export default function LayoutShell({ children }: LayoutShellProps) {
   const isStartingPage = pathname === "/";
   const isAdmin = pathname.startsWith("/admin");
 
-  // Starting page ('/') and all Admin pages ('/admin/*') manage their own layouts
-  if (isStartingPage || isAdmin) {
+  // Starting page ('/') manages its own layout, but still exposes the assistant.
+  if (isStartingPage) {
+    return (
+      <>
+        {children}
+        <ChatWidget />
+      </>
+    );
+  }
+
+  // Admin pages ('/admin/*') manage their own layouts.
+  if (isAdmin) {
     return <>{children}</>;
   }
 
