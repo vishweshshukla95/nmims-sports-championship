@@ -43,6 +43,21 @@ GitHub reports the repository language split as follows:
 
 ---
 
+---
+
+## 💬 FAQ Chatbot (Championship Assistant)
+
+A floating assistant on every public page answers questions about reporting, travel, accommodation, meals, eligibility, rules, contacts and match results. It only uses the site's own content.
+
+- **Widget:** `src/components/chat/ChatWidget.tsx`
+- **API:** `POST /api/chat` (rate-limited, validated), which forwards to the Python RAG service
+- **Knowledge:** `GET /api/chat/knowledge` (key-protected), built from `src/config/*`, admin FAQs and matches
+- **RAG service:** `chatbot-service/` (FastAPI, hybrid BM25 + FAISS retrieval, Groq). See its README for setup and deployment.
+
+The widget shows a polite fallback message if `CHATBOT_SERVICE_URL` / `CHATBOT_SERVICE_KEY` aren't set, so the site works with or without the service.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js 16+ (App Router) with TypeScript & React 19

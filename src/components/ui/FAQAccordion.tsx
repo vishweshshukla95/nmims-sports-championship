@@ -2,54 +2,9 @@
 
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { CHAMPIONSHIP_FAQS, type FAQItem } from "@/config/site-content";
 
-export interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-export const CHAMPIONSHIP_FAQS: FAQItem[] = [
-  {
-    question: "When should teams report?",
-    answer:
-      "On 26th October 2026 by 12:00 Noon at Mukesh Patel Technology Park – Shirpur Campus. Team managers and players must complete registration and accreditation upon arrival.",
-  },
-  {
-    question: "When is the championship?",
-    answer:
-      "27th – 31st October 2026. Day 1 is 27 Oct (Opening Ceremony and League rounds) and Day 5 is 31 Oct (Finals and Closing Ceremony).",
-  },
-  {
-    question: "Is travel pick-up available?",
-    answer:
-      "Yes. Pick-up is arranged from all the nearest railway stations and airports, including Indore International Airport, Nardana, Sindkheda, Dhule, Jalgaon, Bhusawal and Manmad railway stations, and Shirpur Bus Stand. Teams should share their arrival details with the Organising Committee in advance.",
-  },
-  {
-    question: "Where will participants stay?",
-    answer:
-      "Accommodation (sharing basis, with bedding) is provided at MPTP Shirpur Campus and MRP School.",
-  },
-  {
-    question: "What food is provided?",
-    answer:
-      "Nutritious vegetarian meals are provided for all participants: Breakfast 7:00–9:30 AM, Lunch 12:00–2:00 PM, Dinner 8:00–10:00 PM. The campus canteen is also open from 4:00–7:00 PM.",
-  },
-  {
-    question: "What documents are needed?",
-    answer:
-      "See Eligibility: fee proof (annual or semester), previous year's or semester's mark sheet, signed photo ID from the competent authority, and one typed, signed Eligibility Proforma submitted on arrival without overwriting.",
-  },
-  {
-    question: "What should I carry?",
-    answer:
-      "Your college ID, eligibility documents, official playing kit, personal medication, and light cotton clothes plus a light layer for cooler evenings.",
-  },
-  {
-    question: "Who do I contact?",
-    answer:
-      "Contact Tushar Jain, Sports Incharge (+91 95886 75238), or Sports Council members Aryan Pawar (+91 91569 88019) and Mehi Manswa (+91 93249 79109).",
-  },
-];
+export type { FAQItem };
 
 export default function FAQAccordion({ items = CHAMPIONSHIP_FAQS }: { items?: FAQItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

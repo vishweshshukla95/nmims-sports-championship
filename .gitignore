@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# chatbot-service (Python)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+chatbot-service/.env

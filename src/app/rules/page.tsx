@@ -10,60 +10,10 @@ import {
 } from "lucide-react";
 import NavyPatchBackground from "@/components/ui/NavyPatchBackground";
 import FAQAccordion from "@/components/ui/FAQAccordion";
+import { GENERAL_RULES, ELIGIBILITY_REQUIREMENTS } from "@/config/site-content";
 
 export default function RulesPage() {
   const [openRule, setOpenRule] = useState<number | null>(0);
-
-  const generalRules = [
-    {
-      title: "1. Official Entry Channel",
-      text: "Entries must be routed through the proper designated channel, duly certified by the Sports Officer or Campus In-charge.",
-    },
-    {
-      title: "2. Federation & AIU Governance",
-      text: "All matches shall strictly follow the latest rules, bylaws, and technical regulations of the respective International Sports Federations and the Association of Indian Universities (AIU).",
-    },
-    {
-      title: "3. Finality of Organising Committee Decisions",
-      text: "The Organising Committee's decision on all administrative, procedural, and on-field sporting matters shall be final and binding.",
-    },
-    {
-      title: "4. Schedule & Venue Alterations",
-      text: "The Organising Secretary reserves the right to alter or adjust the tournament venue, court allocations, fixtures, or match timings should exigencies arise.",
-    },
-    {
-      title: "5. Punctual Reporting",
-      text: "Every participating team must report at the designated venue in official playing kit at least 30 minutes prior to the scheduled start of the match.",
-    },
-    {
-      title: "6. Sportsmanship & Collegiate Discipline",
-      text: "Exemplary discipline, mutual respect, and high standards of sportsmanship are expected from all student-athletes, coaches, and managers both on and off the field.",
-    },
-    {
-      title: "7. Zero Tolerance Policy",
-      text: "Alcohol, smoking, tobacco, e-cigarettes, and banned psychotropic/performance-enhancing substances are strictly prohibited across all campus premises. Any breach warrants immediate disqualification and disciplinary referral.",
-    },
-    {
-      title: "8. Medical & First Aid Provision",
-      text: "Qualified medical staff, first aid, and ambulance emergency facilities are stationed at the central sports complex throughout the tournament.",
-    },
-    {
-      title: "9. Official Protest Procedure",
-      text: "All formal objections or protests must be lodged in writing as per established AIU protocols within the specified protest window following the conclusion of the match.",
-    },
-    {
-      title: "10. Residual Jurisdiction",
-      text: "Any point or contingency not explicitly covered in these regulations shall be referred to the Chairman of the Organising Committee, whose ruling shall be conclusive.",
-    },
-  ];
-
-  const eligibilityRequirements = [
-    "Proof of annual or current semester fee payment, accompanied by previous year's or semester's certified mark sheet.",
-    "Official University / College Photo Identity Card signed by the competent campus authority.",
-    "Each participating contingent must be officially accompanied by a Manager or Coach as mandated by AIU norms.",
-    "One typed, signed, and stamped Eligibility Proforma must be submitted on arrival at the registration desk.",
-    "Strict rule: No overwriting or manual tampering is permitted on the submitted Eligibility Proforma.",
-  ];
 
   const handleDownloadProforma = () => {
     alert(
@@ -127,7 +77,7 @@ export default function RulesPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {eligibilityRequirements.map((req, idx) => (
+            {ELIGIBILITY_REQUIREMENTS.map((req, idx) => (
               <div
                 key={idx}
                 className="p-4 rounded-xl bg-[#0F122E]/80 border border-[rgba(217,178,111,0.15)] flex items-start gap-3"
@@ -153,7 +103,7 @@ export default function RulesPage() {
           </div>
 
           <div className="space-y-3 max-w-4xl mx-auto">
-            {generalRules.map((rule, idx) => {
+            {GENERAL_RULES.map((rule, idx) => {
               const isOpen = openRule === idx;
               return (
                 <div

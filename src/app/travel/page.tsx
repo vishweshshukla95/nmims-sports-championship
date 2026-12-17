@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import NavyPatchBackground from "@/components/ui/NavyPatchBackground";
 import { TOURNAMENT_CONFIG } from "@/config/tournament";
+import { TRANSIT_HUBS, PACKING_LIST } from "@/config/site-content";
 
 export const metadata = {
   title: "Travel & Stay",
@@ -24,27 +25,8 @@ export const metadata = {
 };
 
 export default function TravelPage() {
-  const transitHubs = [
-    { name: "Indore International Airport", type: "flight", dist: "~200 km", icon: Plane },
-    { name: "Nardana Railway Station", type: "train", dist: "~15 km", icon: Train },
-    { name: "Sindkheda Railway Station", type: "train", dist: "~15 km", icon: Train },
-    { name: "Shirpur Bus Stand", type: "bus", dist: "~8 km", icon: Bus },
-    { name: "Dhule", type: "train/bus", dist: "~45 km", icon: Train },
-    { name: "Jalgaon", type: "train/bus", dist: "~90 km", icon: Train },
-    { name: "Bhusawal", type: "train/bus", dist: "~120 km", icon: Train },
-    { name: "Manmad", type: "train/bus", dist: "~180 km", icon: Train },
-    { name: "Indore Bus Stand and Railway Station", type: "train/bus", dist: "~200 km", icon: Train },
-  ];
-
-  const packingList = [
-    "Official College Student ID card (mandatory for accreditation)",
-    "Eligibility documents (fee proof, mark sheet, signed proforma)",
-    "Championship playing kit and sport-specific footwear",
-    "Personal medical supplies & required medications",
-    "Light cotton clothes for daytime warmth",
-    "Light layer / jacket for cooler late October evenings",
-    "Reusable water bottle & sunscreen",
-  ];
+  const hubIcon = { flight: Plane, train: Train, bus: Bus, "train/bus": Train } as const;
+  const transitHubs = TRANSIT_HUBS.map((hub) => ({ ...hub, icon: hubIcon[hub.type] }));
 
   return (
     <NavyPatchBackground variant="calm" className="min-h-screen pb-24">
@@ -287,7 +269,7 @@ export default function TravelPage() {
               </h3>
             </div>
             <ul className="space-y-2 text-xs text-[#F4EFE3]">
-              {packingList.map((item, idx) => (
+              {PACKING_LIST.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <span className="text-gold mt-0.5">•</span>
                   <span>{item}</span>

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdminSession } from "./admin-auth";
 import { TOURNAMENT_CONFIG } from "@/config/tournament";
-import { CHAMPIONSHIP_FAQS, FAQItem } from "@/components/ui/FAQAccordion";
+import { CHAMPIONSHIP_FAQS, type FAQItem } from "@/config/site-content";
 
 export interface SiteSettings {
   venue: string;

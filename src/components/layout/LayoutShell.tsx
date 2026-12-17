@@ -4,6 +4,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ChatWidget from "@/components/chat/ChatWidget";
 
 interface LayoutShellProps {
   children: React.ReactNode;
@@ -25,6 +26,7 @@ export default function LayoutShell({ children }: LayoutShellProps) {
       <Navbar />
       <main className="flex-grow">{children}</main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }
